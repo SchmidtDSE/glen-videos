@@ -68,6 +68,7 @@ slider, filter to 2021 and map the habitat that burned as an H3 hex layer.
 | 3 | `bba245d` | October migrations, larger dots; cut to 3 min 54 s | https://s3.carlboettiger.info/glen-videos/tutorials/ca-wolves/bba245d/film-paced.mp4 |
 | 4 | `b0417fd` | No clicks on an open tab; the grid too faint to see on video | `tutorials/ca-wolves/b0417fd/` |
 | 5 | `bdef7ce` | Grid in white down to Wellman Hall, ending on the wolves; cut to 4 min 20 s | https://s3.carlboettiger.info/glen-videos/tutorials/ca-wolves/bdef7ce/film-paced.mp4 |
+| 6 | `5c154d6` | Every pack territory back for a slower ending over the northeastern packs | https://s3.carlboettiger.info/glen-videos/tutorials/ca-wolves/5c154d6/film-paced.mp4 |
 
 ## GLEN tutorial with the Wyoming app
 
