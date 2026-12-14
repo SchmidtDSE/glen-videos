@@ -1,8 +1,14 @@
 # Videos
 
 Each entry names the app, the recorder, how the take went, and where the output is. Outputs are in
-buckets on the cirrus RustFS (`mirror:` in rclone): earlier takes in `glen-videos/takes/`, the
-ca-wolves films and tutorial in `ca-wolves-film/`.
+one bucket, `glen-videos`, on the cirrus RustFS (`mirror:` in rclone). Anyone can read
+`films/` and `tutorials/` at https://s3.carlboettiger.info/glen-videos/ followed by the path;
+`takes/` stays private. The bucket allows no listing, so each entry gives its full path. The older
+bucket `ca-wolves-film` holds copies of the first fire season films and tutorial takes.
+
+Published films are re-encoded for the web as `film-web.mp4`: H.264 at CRF 23, preset slow, with
+`+faststart`. On the Wyoming film this cut 342 MB to 130 MB at an SSIM of 0.974 against the
+original; CRF 20 gave 219 MB at 0.984, and x265 saved only another 6%.
 
 ## Fire season film
 
@@ -24,20 +30,56 @@ A storyboard film, 2 min 1.5 s at 1080p and 30 fps.
   the Esri imagery at 70% (ca-wolves #105). The opening 46 s alone at full opacity and at 70% are in
   `ca-wolves-film/films/fire-season/beb358b-rtx8000-test/` and `6ed01b5-gb10-test/` (frames).
 
-## GLEN tutorial
+## Wyoming season film
 
-An introduction to GLEN in the California wolf app (https://ca-wolves.nrp-nautilus.io/): the View
-tab, the globe, an animated layer, layer toggles, then questions to the chat agent that add a fire
-year slider, filter to 2021, map the habitat that burned as an H3 hex layer, give the share on 30x30
-conserved land, and run the animation on the globe. A scripted session, with captions.
+A year with the Red Desert to Hoback mule deer: the camera follows the herd north in spring on the
+MODIS 16-day vegetation index (NASA GIBS), flies low along the Teton front in summer, follows the
+herd south in autumn past the Roosevelt fire, and ends on the private-land pinch points the routes
+share and the growth of developed land around Pinedale (Landsat 1985 against today's imagery, with
+Annual NLCD developed classes). A storyboard film, 3 min 34 s at 1080p and 30 fps.
 
-- Script and captions: ca-wolves `animation/tutorial/tutorial.json` and `captions.json`, on branch
-  `glen-tutorial`.
+- Page and storyboard: wyoming-public-demo `animation/index.html` and
+  `animation/storyboards/wyoming-season.json`, branch `wyoming-season-film`.
+- Render: commit `fb56565` on one GB10 slice with 4 workers. Output:
+  https://s3.carlboettiger.info/glen-videos/films/wyoming-season/fb56565-gb10/film-web.mp4
+- The render job asks for 16 GiB of memory and 64 GiB of disk. The 8 GiB disk default and a memory
+  check that counted page cache as used memory each stopped one attempt.
+
+## GLEN tutorial with the California wolf app
+
+A scripted live session in https://ca-wolves.nrp-nautilus.io/, recorded on a GB10 slice with
+`animation/tutorial/record_session.py` (ca-wolves, branch `glen-tutorial`). It opens on the globe
+with the migrations animated, flies in over the Sierra, opens the sidebar, shows layers, the info
+button and the H3 grid, then asks the chat agent to frame the Lassen pack territory, add a fire year
+slider, filter to 2021 and map the habitat that burned as an H3 hex layer.
+
+- Camera flights are recorded slower than they play (`slow` in a `fly` step), with the page's
+  animation clock slowed to match through a hook on `requestAnimationFrame`; `compose.py` speeds
+  them back up. A `clock` step sets the migration date before a flight.
+- `retime.py` cuts a clean take to a set pace from `pace.json`, and `compose.py` burns the captions
+  from `captions.json` on the result.
+- The recorder loads the branch's `layers-input.json` in place of the app's, so a take can show
+  layer settings before they are merged.
 - Model: NRP DeepSeek V4 Flash, the app's default.
-- First GPU take, commit `45d1ecf`: the session ran in 881 s, with answers of 24 s (slider), 41 s
-  (filter), 210 s (habitat), 55 s (30x30) and 31 s (globe). The job was evicted over the 8 GiB disk
-  default before uploading. Second take, `a4bfe25`: in progress, output in
-  `ca-wolves-film/tutorial/a4bfe25/`.
+
+| Take | Commit | Notes | Output |
+|---|---|---|---|
+| 2 | `39a43f5` | Wolf layers on at the start, sparse migrations, a 55 s wheel zoom | `tutorials/ca-wolves/39a43f5/` |
+| 3 | `bba245d` | October migrations, larger dots; cut to 3 min 54 s | https://s3.carlboettiger.info/glen-videos/tutorials/ca-wolves/bba245d/film-paced.mp4 |
+| 4 | `b0417fd` | No clicks on an open tab; the grid too faint to see on video | `tutorials/ca-wolves/b0417fd/` |
+| 5 | `bdef7ce` | Grid in white down to Wellman Hall, ending on the wolves | recording |
+
+## GLEN tutorial with the Wyoming app
+
+The same recorder in https://wyoming-public-demo.nrp-nautilus.io/: a flight up the Red Desert to
+Hoback route to the Tetons, the layer tour and H3 grid, Annual NLCD switched between 1985 and 2025
+at Pinedale, and three chat questions on the herd's routes, its private-land pinch points and the
+growth of developed land on them. Script in wyoming-public-demo `animation/tutorial/`.
+
+- Take `2fa16f6`, cut to 3 min 36 s:
+  https://s3.carlboettiger.info/glen-videos/tutorials/wyoming/2fa16f6/film-paced.mp4
+- The NLCD year selector and larger dots the take shows are live in both Wyoming apps
+  (wyoming-public-demo #90, wyoming #140).
 
 ## Earlier takes
 
