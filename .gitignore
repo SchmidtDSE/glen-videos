@@ -1,0 +1,13 @@
+# Takes, frames and films are large: they live in the bucket (docs/gpu-and-armada.md#storage),
+# not in git. This also keeps out the local take folders made before the repo existed.
+/*
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/DISCLOSURE.md
+!/docs/
+!/videos/
+*.mp4
+*.jpg
+*.png
+*.tar
