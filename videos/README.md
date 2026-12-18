@@ -79,6 +79,10 @@ growth of developed land on them. Script in wyoming-public-demo `animation/tutor
 
 - Take `2fa16f6`, cut to 3 min 36 s:
   https://s3.carlboettiger.info/glen-videos/tutorials/wyoming/2fa16f6/film-paced.mp4
+- Take `2ec415d`, cut to 5 min 56 s: one herd from the opening, the autumn return before the
+  sidebar, NLCD at Pinedale, new development since 1985 as a hex layer with the H3 grid zoomed to its
+  cells, the herd's corridor, and every herd at the close:
+  https://s3.carlboettiger.info/glen-videos/tutorials/wyoming/2ec415d/film-paced.mp4
 - The NLCD year selector and larger dots the take shows are live in both Wyoming apps
   (wyoming-public-demo #90, wyoming #140).
 
