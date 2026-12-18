@@ -86,6 +86,9 @@ growth of developed land on them. Script in wyoming-public-demo `animation/tutor
 - Take `db3b74b`, cut to 5 min 56 s: take 7 with a lower tilt at the Tetons, the camera kept in
   place when the agent clears the herd filter, and the close starting in mid-April:
   https://s3.carlboettiger.info/glen-videos/tutorials/wyoming/db3b74b/film-paced.mp4
+- Take `cfb7d2c`, cut to 5 min 56 s: take 8 with the Teton shot looking west at the range, so
+  Jackson Lake and a miscoloured imagery tile on it stay out of frame:
+  https://s3.carlboettiger.info/glen-videos/tutorials/wyoming/cfb7d2c/film-paced.mp4
 - The NLCD year selector and larger dots the take shows are live in both Wyoming apps
   (wyoming-public-demo #90, wyoming #140).
 
