@@ -89,6 +89,10 @@ growth of developed land on them. Script in wyoming-public-demo `animation/tutor
 - Take `cfb7d2c`, cut to 5 min 56 s: take 8 with the Teton shot looking west at the range, so
   Jackson Lake and a miscoloured imagery tile on it stay out of frame:
   https://s3.carlboettiger.info/glen-videos/tutorials/wyoming/cfb7d2c/film-paced.mp4
+- Take `e941031`, cut to 5 min 59 s: take 9 recorded on GLEN v5.8.0, whose seasonal clock loops
+  exactly one year. The migrations' speeds are scaled by 458/365, so the same dates fall at the
+  same moments as in takes 7 to 9:
+  https://s3.carlboettiger.info/glen-videos/tutorials/wyoming/e941031/film-paced.mp4
 - The NLCD year selector and larger dots the take shows are live in both Wyoming apps
   (wyoming-public-demo #90, wyoming #140).
 
