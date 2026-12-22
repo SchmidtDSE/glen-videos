@@ -96,6 +96,15 @@ growth of developed land on them. Script in wyoming-public-demo `animation/tutor
 - The NLCD year selector and larger dots the take shows are live in both Wyoming apps
   (wyoming-public-demo #90, wyoming #140).
 
+## Cocoa and protected forest with the nature-policy app
+
+A scripted live session in https://nature-policy.nrp-nautilus.io/screen/ that tells the story of the Wallacea study (SchmidtDSE/wallacea, `explorer/BASKET.md`): most global maps cannot tell cocoa farms from protected forest in the Peruvian Amazon. The camera flies to the Ucayali moist forests with the cocoa probability map and protected areas on, and the chat agent answers three questions: mean species abundance, human modification and canopy height on cocoa and protected areas; how two land cover maps class the cocoa; and bird records at equal numbers of records. A closing card lists the data sources. Script and captions in nature-policy `animation/tutorial/` (#44), with the recorder copied from wyoming-public-demo `animation/tutorial/` at `584447f`.
+
+- Take `bfb7f76`, on one Quadro RTX 8000 slice (WebGL through Vulkan on the GPU), 3 min 5 s. The three answers took 6 min 34 s, 6 min 8 s and 6 min 53 s, with no page errors. The badge was moved from the top right to the bottom right of the map and the captions were recut from `clean.mp4`:
+  https://s3.carlboettiger.info/glen-videos/tutorials/nature-policy/bfb7f76/film-captioned.mp4
+- The flight to the Ucayali was recorded in real time (`slow` 1). The screencast gave about 19 distinct frames a second, with some frames held for up to 8 film frames, so the zoom judders. A later take should record the flight with `slow` 4, as the Wyoming takes do.
+- Model: NRP DeepSeek V4 Flash, the app's default.
+
 ## Earlier takes
 
 Made in November 2026 with the live demo recorder (glen-website `tools/demo/`). Each folder in
